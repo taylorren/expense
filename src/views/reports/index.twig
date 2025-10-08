@@ -1,0 +1,88 @@
+{% extends "layout.twig" %}
+
+{% block title %}Expense Report | Expense Tracker{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="/css/report-print.css" media="print">
+{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Expense Report</h1>
+<form method="get" action="/report" class="row g-3 align-items-end mb-4">
+    <div class="col-md-3">
+        <label for="quick_range" class="form-label">Quick Range</label>
+        <select class="form-select" id="quick_range" name="range" onchange="this.form.submit()">
+            <option value="all" {% if range == 'all' or range is not defined or range == '' %}selected{% endif %}>All</option>
+            <option value="week" {% if range == 'week' %}selected{% endif %}>This Week</option>
+            <option value="month" {% if range == 'month' %}selected{% endif %}>This Month</option>
+        </select>
+    </div>
+</form>
+
+
+
+
+<div class="my-4">
+    <h3>Spending by Category (Text Report)
+        {% if range == 'week' or range == 'month' %}
+            <small class="text-muted">({{ start }} ~ {{ end }})</small>
+        {% else %}
+            <small class="text-muted">(All Dates)</small>
+        {% endif %}
+    </h3>
+    <table class="table table-bordered w-auto">
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th class="text-end">Total Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% set grand_total = 0 %}
+            {% for cat, amt in reportData %}
+                <tr>
+                    <td>{{ cat }}</td>
+                    <td class="text-end">{{ amt|number_format(2) }}</td>
+                </tr>
+                {% set grand_total = grand_total + amt %}
+            {% endfor %}
+            <tr class="fw-bold table-secondary">
+                <td class="text-end">Total</td>
+                <td class="text-end">{{ grand_total|number_format(2) }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="my-4">
+    <h3>Expense Details
+        {% if range == 'week' or range == 'month' %}
+            <small class="text-muted">({{ start }} ~ {{ end }})</small>
+        {% else %}
+            <small class="text-muted">(All Dates)</small>
+        {% endif %}
+    </h3>
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th class="text-end">Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for expense in expenses %}
+                <tr>
+                    <td>{{ expense.spent_at }}</td>
+                    <td>{{ categoryMap[expense.category_id]|default('Unknown') }}</td>
+                    <td>{{ expense.description }}</td>
+                    <td class="text-end">{{ expense.amount|number_format(2) }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+{% endblock %}

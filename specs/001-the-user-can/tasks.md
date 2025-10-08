@@ -8,23 +8,25 @@ description: "Task list for Expense Entry, Management, and Reporting"
 **Prerequisites**: plan.md (required), spec.md (user stories), data-model.md, contracts/
 
 
+
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 Create project structure: `src/`, `public/`, `config/`, `tests/`
-- [ ] T002 Initialize PHP project with Composer and Slim dependencies
-- [ ] T003 Add Bootstrap 5 to `public/` for UI
-- [ ] T004 [P] Configure SQLite database and create migration scripts for Expense and Category tables
-- [ ] T005 [P] Set up PHPUnit for backend tests
+- [x] T001 Create project structure: `src/`, `public/`, `config/`, `tests/`
+- [x] T002 Initialize PHP project with Composer and Slim dependencies
+- [x] T003 Add Bootstrap 5 to `public/` for UI
+- [x] T003a Add Twig and Slim Twig-View for template rendering
+- [x] T004 [P] Configure SQLite database and create migration scripts for Expense and Category tables
+- [x] T005 [P] Set up PHPUnit for backend tests
 
 ---
 
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-- [ ] T006 Implement base Slim app entrypoint in `public/index.php`
-- [ ] T007 Implement base routing and error handling in `src/`
-- [ ] T008 Implement base layout template in `src/views/` using Bootstrap
-- [ ] T009 [P] Implement database connection and config in `src/lib/`
+- [x] T006 Implement base Slim app entrypoint in `public/index.php`
+- [x] T007 Implement base routing and error handling in `src/`
+- [x] T008 Implement base layout template in `src/views/` using Bootstrap
+- [x] T009 [P] Implement database connection and config in `src/lib/`
 
 ---
 
@@ -34,17 +36,17 @@ description: "Task list for Expense Entry, Management, and Reporting"
 **Goal**: User can add, edit, and delete expenses with all required fields.
 **Independent Test**: Enter, edit, and delete expenses; verify list updates.
 
-- [ ] T010 [P] Create Expense model in `src/models/Expense.php`
-- [ ] T011 [P] Create Category model in `src/models/Category.php`
-- [ ] T012 [P] Implement Expense service for CRUD in `src/services/ExpenseService.php`
-- [ ] T013 [P] Implement Category service for lookup in `src/services/CategoryService.php`
-- [ ] T014 Implement Expense controller in `src/controllers/ExpenseController.php`
-- [ ] T015 Implement Expense routes in Slim app
-- [ ] T016 Implement Expense form UI in `src/views/expenses/`
-- [ ] T017 Implement Expense list UI in `src/views/expenses/`
-- [ ] T018 Implement required field validation and alert for missing fields
-- [ ] T019 Implement edit/delete UI and logic for expenses
-- [ ] T020 [P] Seed default "NA" category in database
+- [x] T010 [P] Create Expense model in `src/models/Expense.php`
+- [x] T011 [P] Create Category model in `src/models/Category.php`
+- [x] T012 [P] Implement Expense service for CRUD in `src/services/ExpenseService.php`
+- [x] T013 [P] Implement Category service for lookup in `src/services/CategoryService.php`
+- [x] T014 Implement Expense controller in `src/controllers/ExpenseController.php`
+- [x] T015 Implement Expense routes in Slim app
+- [x] T016 Implement Expense form UI in `src/views/expenses/`
+- [x] T017 Implement Expense list UI in `src/views/expenses/`
+- [x] T018 Implement required field validation and alert for missing fields
+- [x] T019 Implement edit/delete UI and logic for expenses
+- [x] T020 [P] Seed default "NA" category in database
 - [ ] T021 [P] Handle category deletion: assign related expenses to "NA"
 
 ---
@@ -55,9 +57,9 @@ description: "Task list for Expense Entry, Management, and Reporting"
 **Goal**: User can filter expenses by date range and sort by column.
 **Independent Test**: Apply filters and sorting; verify displayed list.
 
-- [ ] T022 Implement date range filter UI in `src/views/expenses/`
-- [ ] T023 Implement filter logic in Expense service/controller
-- [ ] T024 Implement sorting logic and UI (clickable headers)
+- [x] T022 Implement date range filter UI in `src/views/expenses/`
+- [x] T023 Implement filter logic in Expense service/controller
+- [x] T024 Implement sorting logic and UI (clickable headers)
 
 ---
 
@@ -68,8 +70,8 @@ description: "Task list for Expense Entry, Management, and Reporting"
 **Independent Test**: Generate report/chart, export CSV, verify output.
 
 - [ ] T025 Implement report endpoint and logic in Expense service/controller
-- [ ] T026 Implement chart UI in `src/views/reports/` using Chart.js (integrate via CDN or local asset)
-- [ ] T027 Implement CSV export endpoint and logic
+- [x] T026 Implement chart UI in `src/views/reports/` using Chart.js (integrate via CDN or local asset)
+- [x] T027 Implement CSV export endpoint and logic
 - [ ] T028 Implement report UI in `src/views/reports/`
 
 ---

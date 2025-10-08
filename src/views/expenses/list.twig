@@ -1,0 +1,170 @@
+{% extends "layout.twig" %}
+
+{% block title %}Expenses | Expense Tracker{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Expenses</h1>
+<h2 class="mb-3">Add Expense</h2>
+<form method="post" action="/expenses" class="mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-3">
+            <label for="category_id" class="form-label">Category</label>
+            <select class="form-select{% if errors.category_id %} is-invalid{% endif %}" id="category_id" name="category_id" required>
+                <option value="">Select category</option>
+                {% for category in categories %}
+                    <option value="{{ category.id }}" {% if old.category_id == category.id %}selected{% endif %}>{{ category.name }}</option>
+                {% endfor %}
+            </select>
+            {% if errors.category_id %}<div class="invalid-feedback">{{ errors.category_id }}</div>{% endif %}
+        </div>
+        <div class="col-md-2">
+            <label for="amount" class="form-label">Amount</label>
+            <input type="number" step="0.01" min="0.01" class="form-control{% if errors.amount %} is-invalid{% endif %}" id="amount" name="amount" value="{{ old.amount|default('') }}" required>
+            {% if errors.amount %}<div class="invalid-feedback">{{ errors.amount }}</div>{% endif %}
+        </div>
+        <div class="col-md-3">
+            <label for="description" class="form-label">Description</label>
+            <input type="text" class="form-control" id="description" name="description" value="{{ old.description|default('') }}">
+        </div>
+        <div class="col-md-2">
+            <label for="spent_at" class="form-label">Date</label>
+            <input type="date" class="form-control{% if errors.spent_at %} is-invalid{% endif %}" id="spent_at" name="spent_at" value="{{ old.spent_at is defined and old.spent_at != '' ? old.spent_at : ("now"|date('Y-m-d')) }}" required>
+            {% if errors.spent_at %}<div class="invalid-feedback">{{ errors.spent_at }}</div>{% endif %}
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Add Expense</button>
+        </div>
+    </div>
+</form>
+
+<h2 class="mb-3">Expenses</h2>
+
+<form method="get" action="/expenses" class="row g-3 align-items-end mb-3">
+    <div class="col-md-3">
+        <label for="quick_range" class="form-label">Quick Range</label>
+        <select class="form-select" id="quick_range" name="range" onchange="this.form.submit()">
+            <option value="all" {% if range == 'all' or range is not defined or range == '' %}selected{% endif %}>All</option>
+            <option value="week" {% if range == 'week' %}selected{% endif %}>This Week</option>
+            <option value="month" {% if range == 'month' %}selected{% endif %}>This Month</option>
+        </select>
+    </div>
+</form>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th><a href="?sort=spent_at{% if sort == 'spent_at' and order == 'asc' %}&order=desc{% else %}&order=asc{% endif %}{% if start %}&start={{ start }}{% endif %}{% if end %}&end={{ end }}{% endif %}{% if range %}&range={{ range }}{% endif %}">Date{% if sort == 'spent_at' %} <i class="bi bi-caret-{{ order == 'asc' ? 'up' : 'down' }}-fill"></i>{% endif %}</a></th>
+            <th><a href="?sort=category{% if sort == 'category' and order == 'asc' %}&order=desc{% else %}&order=asc{% endif %}{% if start %}&start={{ start }}{% endif %}{% if end %}&end={{ end }}{% endif %}{% if range %}&range={{ range }}{% endif %}">Category{% if sort == 'category' %} <i class="bi bi-caret-{{ order == 'asc' ? 'up' : 'down' }}-fill"></i>{% endif %}</a></th>
+            <th><a href="?sort=amount{% if sort == 'amount' and order == 'asc' %}&order=desc{% else %}&order=asc{% endif %}{% if start %}&start={{ start }}{% endif %}{% if end %}&end={{ end }}{% endif %}{% if range %}&range={{ range }}{% endif %}">Amount{% if sort == 'amount' %} <i class="bi bi-caret-{{ order == 'asc' ? 'up' : 'down' }}-fill"></i>{% endif %}</a></th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% set total = 0 %}
+    {% for expense in expenses %}
+        {% if edit_id is defined and edit_id == expense.id %}
+            <tr>
+                <form method="post" action="/expenses/edit/{{ expense.id }}">
+                    <td>
+                        <input type="date" class="form-control" name="spent_at" value="{{ expense.spent_at|date('Y-m-d') }}" required>
+                    </td>
+                    <td>
+                        <select class="form-select" name="category_id" required>
+                            {% for category in categories %}
+                                <option value="{{ category.id }}" {% if category.id == expense.category_id %}selected{% endif %}>{{ category.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </td>
+                    <td>
+                        <input type="number" step="0.01" min="0.01" class="form-control" name="amount" value="{{ expense.amount }}" required>
+                    </td>
+                    <td>
+                        <input type="text" class="form-control" name="description" value="{{ expense.description }}">
+                    </td>
+                    <td>
+                        <button type="submit" class="btn btn-sm btn-primary me-1">Save</button>
+                        <a href="/expenses" class="btn btn-sm btn-secondary">Cancel</a>
+                    </td>
+                </form>
+            </tr>
+        {% else %}
+            <tr>
+                <td>{{ expense.spent_at|date('Y-m-d') }}</td>
+                <td>
+                    {% for category in categories %}
+                        {% if category.id == expense.category_id %}{{ category.name }}{% endif %}
+                    {% endfor %}
+                </td>
+                <td class="text-end">{{ expense.amount|number_format(2) }}</td>
+                <td>{{ expense.description }}</td>
+                <td>
+                    <a href="/expenses?edit_id={{ expense.id }}" class="btn btn-sm btn-secondary me-1">Edit</a>
+                    <form method="post" action="/expenses/delete/{{ expense.id }}" style="display:inline; margin:0; padding:0;">
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this expense?');">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% endif %}
+        {% set total = total + expense.amount %}
+    {% else %}
+        <tr><td colspan="5" class="text-center">No expenses found.</td></tr>
+    {% endfor %}
+    <tr class="fw-bold table-secondary">
+        <td colspan="2" class="text-end">Total</td>
+        <td class="text-end">{{ total|number_format(2) }}</td>
+        <td colspan="2"></td>
+    </tr>
+    </tbody>
+
+</table>
+
+<div class="row my-4 align-items-center">
+    <div class="col-md-8 col-12">
+        <div class="ratio ratio-4x3">
+            <canvas id="categoryPieChart" style="width:100%;height:100%;"></canvas>
+        </div>
+    </div>
+    <div class="col-auto d-flex flex-column align-items-start gap-2">
+        <a href="/expenses/export?range={{ range }}{% if start %}&start={{ start }}{% endif %}{% if end %}&end={{ end }}{% endif %}" class="btn btn-outline-success ms-3">Export to CSV</a>
+        <a href="/report?range={{ range }}{% if start %}&start={{ start }}{% endif %}{% if end %}&end={{ end }}{% endif %}" class="btn btn-outline-primary ms-3">View Report</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Prepare data for pie chart
+    const expenses = [
+        {% for expense in expenses %}
+            { category: "{{ (categories | filter(c => c.id == expense.category_id) | first).name|e('js') }}", amount: {{ expense.amount }} },
+        {% endfor %}
+    ];
+    const categoryTotals = {};
+    expenses.forEach(e => {
+        if (!categoryTotals[e.category]) categoryTotals[e.category] = 0;
+        categoryTotals[e.category] += e.amount;
+    });
+    const labels = Object.keys(categoryTotals);
+    const data = Object.values(categoryTotals);
+    const backgroundColors = [
+        '#4e79a7', '#f28e2b', '#e15759', '#76b7b2', '#59a14f', '#edc949', '#af7aa1', '#ff9da7', '#9c755f', '#bab0ab'
+    ];
+    if (labels.length > 0) {
+        new Chart(document.getElementById('categoryPieChart'), {
+            type: 'pie',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: data,
+                    backgroundColor: backgroundColors,
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { position: 'bottom' },
+                    title: { display: true, text: 'Spending by Category' }
+                }
+            }
+        });
+    }
+</script>
+{% endblock %}
