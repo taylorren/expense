@@ -1,0 +1,30 @@
+# Composer dependencies
+/vendor/
+
+# SQLite database
+*.sqlite
+
+# PHPUnit cache
+.phpunit.result.cache
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE/project files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node/npm (if ever used for assets)
+node_modules/
+
+# Coverage reports
+coverage/
+
+# User uploads (if any in future)
+uploads/
