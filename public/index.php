@@ -21,13 +21,7 @@ $app->add(TwigMiddleware::create($app, $twig));
 $app->addErrorMiddleware(true, true, true);
 
 
-require_once __DIR__ . '/../src/controllers/ExpenseController.php';
 
-$expenseController = new ExpenseController();
-
-$app->map(['GET', 'POST'], '/expenses', [$expenseController, 'list']);
-$app->map(['GET', 'POST'], '/expenses/edit/{id}', [$expenseController, 'edit']);
-$app->post('/expenses/delete/{id}', [$expenseController, 'delete']);
 
 // Redirect root to /expenses
 $app->get('/', function ($request, $response, $args) {

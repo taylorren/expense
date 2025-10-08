@@ -72,7 +72,8 @@ description: "Task list for Expense Entry, Management, and Reporting"
 - [ ] T025 Implement report endpoint and logic in Expense service/controller
 - [x] T026 Implement chart UI in `src/views/reports/` using Chart.js (integrate via CDN or local asset)
 - [x] T027 Implement CSV export endpoint and logic
-- [ ] T028 Implement report UI in `src/views/reports/`
+- [x] T025 Implement report endpoint and logic in Expense service/controller
+- [x] T028 Implement report UI in `src/views/reports/`
 
 ---
 
@@ -85,6 +86,9 @@ description: "Task list for Expense Entry, Management, and Reporting"
 - [ ] T029 Implement Category CRUD endpoints and logic
 - [ ] T030 Implement Category management UI in `src/views/categories/`
 - [ ] T031 Implement category assignment in Expense form
+- [ ] T029 Implement Category CRUD endpoints and logic (next)
+- [ ] T030 Implement Category management UI in `src/views/categories/` (next)
+- [ ] T031 Implement category assignment in Expense form (next)
 
 ---
 
