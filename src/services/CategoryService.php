@@ -47,6 +47,18 @@ class CategoryService
 
     public function delete(int $id): void
     {
+        // Find the NA category id
+        $stmt = $this->db->prepare('SELECT id FROM categories WHERE name = :name LIMIT 1');
+        $stmt->execute(['name' => 'NA']);
+        $na = $stmt->fetch(PDO::FETCH_ASSOC);
+        $naId = $na ? (int)$na['id'] : null;
+        if (!$naId) {
+            throw new \RuntimeException('NA category not found.');
+        }
+        // Reassign all expenses to NA
+        $stmt = $this->db->prepare('UPDATE expenses SET category_id = :na_id WHERE category_id = :cat_id');
+        $stmt->execute(['na_id' => $naId, 'cat_id' => $id]);
+        // Delete the category
         $stmt = $this->db->prepare('DELETE FROM categories WHERE id = :id');
         $stmt->execute(['id' => $id]);
     }

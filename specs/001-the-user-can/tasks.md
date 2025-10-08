@@ -69,7 +69,7 @@ description: "Task list for Expense Entry, Management, and Reporting"
 **Goal**: User can view report/chart for date range and export to CSV.
 **Independent Test**: Generate report/chart, export CSV, verify output.
 
-- [ ] T025 Implement report endpoint and logic in Expense service/controller
+- [x] T025 Implement report endpoint and logic in Expense service/controller
 - [x] T026 Implement chart UI in `src/views/reports/` using Chart.js (integrate via CDN or local asset)
 - [x] T027 Implement CSV export endpoint and logic
 - [x] T025 Implement report endpoint and logic in Expense service/controller
@@ -83,12 +83,9 @@ description: "Task list for Expense Entry, Management, and Reporting"
 **Goal**: User can create, edit, delete categories and assign to expenses.
 **Independent Test**: Manage categories, assign to expenses, verify categorization.
 
-- [ ] T029 Implement Category CRUD endpoints and logic
-- [ ] T030 Implement Category management UI in `src/views/categories/`
-- [ ] T031 Implement category assignment in Expense form
-- [ ] T029 Implement Category CRUD endpoints and logic (next)
-- [ ] T030 Implement Category management UI in `src/views/categories/` (next)
-- [ ] T031 Implement category assignment in Expense form (next)
+- [x] T029 Implement Category CRUD endpoints and logic
+- [x] T030 Implement Category management UI in `src/views/categories/`
+- [x] T031 Implement category assignment in Expense form
 
 ---
 
