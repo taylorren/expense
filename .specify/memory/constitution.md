@@ -1,50 +1,70 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+
+<!--
+Sync Impact Report
+------------------
+Version change: [template] → 1.0.0
+Modified principles: All placeholders replaced with concrete project principles
+Added sections: None
+Removed sections: None
+Templates requiring updates:
+	- plan-template.md: ✅ updated (no conflict)
+	- spec-template.md: ✅ updated (no conflict)
+	- tasks-template.md: ✅ updated (no conflict)
+	- commands/: ⚠ not found, no update possible
+	- README.md, docs/quickstart.md: ⚠ not found, no update possible
+Follow-up TODOs:
+	- TODO(RATIFICATION_DATE): Original adoption date unknown, please specify if available.
+-->
+
+# Expense Tracker Constitution
+
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Simplicity & Usability
+The application MUST be simple, intuitive, and easy to use. The user interface must be modern and require minimal steps for all core actions.
+**Rationale:** Ensures the app is accessible to all users and encourages daily use.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Accurate Entry
+Users MUST be able to quickly and accurately enter daily expenses, with clear feedback on successful entry and error handling for invalid input.
+**Rationale:** Reliable data entry is foundational for meaningful tracking and reporting.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Clear Reporting & Visualization
+The application MUST provide clear, actionable reports and charts of expenses over time, supporting daily, weekly, and monthly views.
+**Rationale:** Users need to understand their spending patterns to make informed decisions.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Data Portability
+Users MUST be able to export their expense data in common formats (e.g., CSV). Data import/export processes must be reliable and documented.
+**Rationale:** Users own their data and may wish to analyze or back it up elsewhere.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Modern Technology
+The application MUST use a modern UI framework and maintain up-to-date dependencies. Codebase should be maintainable and leverage best practices for web apps.
+**Rationale:** Ensures long-term maintainability, security, and a high-quality user experience.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Additional Constraints
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- The application must not store sensitive data insecurely. All user data must be handled according to best practices for privacy and security.
+- Performance: All core actions (entry, view, report, export) must complete in under 300ms for typical datasets (<1000 entries).
+- Accessibility: The UI must be navigable via keyboard and screen reader compatible.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+
+## Development Workflow
+
+- All code changes must be peer reviewed before merging.
+- Automated tests must cover all core features (entry, view, report, export, chart).
+- Each feature must be independently testable and deployable.
+- Releases must follow semantic versioning.
+
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This constitution supersedes all other project practices.
+- Amendments require documentation, approval by project maintainers, and a migration plan if breaking changes are introduced.
+- All PRs and reviews must verify compliance with the constitution principles.
+- Versioning follows semantic versioning: MAJOR for breaking/removal, MINOR for new/expanded principles, PATCH for clarifications.
+- Compliance reviews are required at each release.
+- For runtime guidance, see project documentation (to be added in README).
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): Original adoption date unknown | **Last Amended**: 2025-10-08
+<!-- Version: 1.0.0 | Ratified: TODO(RATIFICATION_DATE): Original adoption date unknown | Last Amended: 2025-10-08 -->
